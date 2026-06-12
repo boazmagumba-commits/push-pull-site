@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Photo Gallery — ICIPE Push-Pull Platform</title>
+<meta name="author" content="Boaz Magumba">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/main.css">
+<style>
+  .gallery-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+  .gallery-item { border-radius:var(--radius-md); overflow:hidden; cursor:pointer; position:relative; aspect-ratio:1; display:flex; align-items:center; justify-content:center; font-size:52px; border:1px solid var(--border); transition:transform 0.2s, box-shadow 0.2s; }
+  .gallery-item:hover { transform:scale(1.03); box-shadow:var(--shadow-lg); }
+  .gallery-item.tall  { grid-row:span 2; aspect-ratio:auto; min-height:260px; }
+  .gallery-item.wide  { grid-column:span 2; aspect-ratio:auto; min-height:160px; }
+  .gallery-overlay { position:absolute; inset:0; background:rgba(15,45,10,0); color:#fff; display:flex; align-items:flex-end; padding:16px; font-size:13px; font-weight:500; transition:background 0.25s; border-radius:var(--radius-md); }
+  .gallery-item:hover .gallery-overlay { background:rgba(15,45,10,0.58); }
+  .gallery-cap { opacity:0; transition:opacity 0.25s; }
+  .gallery-item:hover .gallery-cap { opacity:1; }
+  @media(max-width:900px){ .gallery-grid { grid-template-columns:repeat(2,1fr); } .gallery-item.tall,.gallery-item.wide { grid-row:auto; grid-column:auto; min-height:auto; aspect-ratio:1; } }
+</style>
+</head>
+<body>
+<script src="../assets/js/components.js"></script>
+
+<div class="page-hero">
+  <div class="breadcrumb"><a href="../index.html">Home</a> <span>›</span> Photo gallery</div>
+  <h1>Push-pull in pictures</h1>
+  <p>A visual journey through push-pull fields, companion plants, ICIPE's Mbita campus, and the farming communities transforming their harvests.</p>
+</div>
+
+<section class="section">
+  <div class="gallery-grid">
+    <div class="gallery-item tall" style="background:linear-gradient(135deg,#d4edbc,#7aba4a);" onclick="openLightbox(0)">
+      <span>🌽</span>
+      <div class="gallery-overlay"><div class="gallery-cap">Thriving maize in a push-pull field, Siaya County</div></div>
+    </div>
+    <div class="gallery-item" style="background:linear-gradient(135deg,#c3e0ff,#5b9bd5);" onclick="openLightbox(1)">
+      <span>🌱</span>
+      <div class="gallery-overlay"><div class="gallery-cap">Desmodium ground cover in full growth</div></div>
+    </div>
+    <div class="gallery-item" style="background:linear-gradient(135deg,#fef0dc,#f0a030);" onclick="openLightbox(2)">
+      <span>🌿</span>
+      <div class="gallery-overlay"><div class="gallery-cap">Napier grass border rows at the field edge</div></div>
+    </div>
+    <div class="gallery-item wide" style="background:linear-gradient(135deg,#e8f5dc,#a3d977);" onclick="openLightbox(3)">
+      <span>👩‍🌾</span>
+      <div class="gallery-overlay"><div class="gallery-cap">Women farmers learning push-pull methods, Homa Bay</div></div>
+    </div>
+    <div class="gallery-item" style="background:linear-gradient(135deg,#f0e8fa,#9c6bb5);" onclick="openLightbox(4)">
+      <span>🔬</span>
+      <div class="gallery-overlay"><div class="gallery-cap">ICIPE researchers at Mbita laboratory</div></div>
+    </div>
+    <div class="gallery-item" style="background:linear-gradient(135deg,#deeafa,#3a6fbf);" onclick="openLightbox(5)">
+      <span>🌊</span>
+      <div class="gallery-overlay"><div class="gallery-cap">Thomas Odhiambo Campus on Lake Victoria</div></div>
+    </div>
+    <div class="gallery-item" style="background:linear-gradient(135deg,#fde8e8,#e87070);" onclick="openLightbox(6)">
+      <span>🐛</span>
+      <div class="gallery-overlay"><div class="gallery-cap">Stem borer larvae — the pest push-pull controls</div></div>
+    </div>
+    <div class="gallery-item tall" style="background:linear-gradient(135deg,#e8f5dc,#4aad26);" onclick="openLightbox(7)">
+      <span>🧑‍🌾</span>
+      <div class="gallery-overlay"><div class="gallery-cap">Farmer Amos Otieno — record harvest, 2024</div></div>
+    </div>
+  </div>
+</section>
+
+<script src="../assets/js/main.js"></script>
+<script>
+initGallery([
+  { emoji:'🌽', title:'Maize field in push-pull system', caption:'A thriving maize crop growing alongside desmodium in Siaya County, Kenya. The farmer reported a 3.5× yield increase in the first season after adopting push-pull.' },
+  { emoji:'🌱', title:'Desmodium ground cover', caption:'Desmodium intortum growing densely between maize rows. As well as repelling stem borer moths, it fixes atmospheric nitrogen into the soil, improving fertility over time.' },
+  { emoji:'🌿', title:'Napier grass border', caption:'Napier grass (Pennisetum purpureum) forms a dense perimeter around a push-pull field. Stem borer moths prefer to lay eggs here — but larvae become trapped in the plant\'s sticky gum and cannot survive.' },
+  { emoji:'👩‍🌾', title:'Women farmers learning push-pull', caption:'A training session in Homa Bay County facilitated by an ICIPE-trained extension officer. Women make up over 60% of push-pull adopters in Kenya.' },
+  { emoji:'🔬', title:'Research laboratory, Mbita campus', caption:'Scientists at ICIPE\'s Thomas Odhiambo Campus analyse semiochemical compounds released by desmodium that deter stem borer moths from laying eggs on maize.' },
+  { emoji:'🌊', title:'ICIPE Thomas Odhiambo Campus, Mbita', caption:'The Thomas Odhiambo Campus sits on the shores of Lake Victoria in Homa Bay County — chosen for its proximity to one of the world\'s most malaria-intense and biodiversity-rich regions.' },
+  { emoji:'🐛', title:'Spotted stem borer larvae', caption:'Chilo partellus — one of two main pests controlled by push-pull. It can destroy up to 80% of a maize crop in severe infestations. Push-pull reduces stem borer damage by up to 86%.' },
+  { emoji:'🧑‍🌾', title:'Farmer Amos Otieno, Siaya, 2024', caption:'Amos Otieno on his farm near Siaya, Kenya — holding the largest maize harvest he has ever recorded. He adopted push-pull in 2021 after attending a village demonstration day organised by ICIPE.' }
+]);
+</script>
+</body>
+</html>

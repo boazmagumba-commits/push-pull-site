@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Plants — ICIPE Push-Pull Platform</title>
+<meta name="author" content="Boaz Magumba">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/main.css">
+<style>
+  .plant-full { background:#fff; border:1px solid var(--border); border-radius:var(--radius-lg); overflow:hidden; margin-bottom:28px; }
+  .plant-full-header { padding:32px 36px 24px; display:grid; grid-template-columns:80px 1fr auto; gap:24px; align-items:start; border-bottom:1px solid var(--border); }
+  .plant-full-icon { width:80px; height:80px; border-radius:var(--radius-md); display:flex; align-items:center; justify-content:center; font-size:38px; flex-shrink:0; }
+  .plant-full-name { font-family:'Playfair Display',serif; font-size:28px; color:var(--green-deep); margin-bottom:4px; }
+  .plant-full-sci  { font-size:14px; font-style:italic; color:var(--text-light); margin-bottom:10px; }
+  .plant-full-body { display:grid; grid-template-columns:1fr 1fr; gap:0; }
+  .plant-full-desc { padding:28px 36px; border-right:1px solid var(--border); }
+  .plant-full-facts { padding:28px 36px; background:var(--green-ghost); }
+  .fact-item { display:flex; gap:10px; margin-bottom:16px; }
+  .fact-icon { width:28px; height:28px; border-radius:6px; background:var(--green-pale); display:flex; align-items:center; justify-content:center; font-size:13px; flex-shrink:0; }
+  .fact-label { font-size:11px; font-weight:500; color:var(--text-light); text-transform:uppercase; letter-spacing:0.5px; }
+  .fact-val   { font-size:13px; color:var(--text-mid); margin-top:2px; }
+  @media(max-width:900px){
+    .plant-full-header { grid-template-columns:60px 1fr; }
+    .plant-full-body { grid-template-columns:1fr; }
+    .plant-full-desc { border-right:none; border-bottom:1px solid var(--border); }
+  }
+</style>
+</head>
+<body>
+<script src="../assets/js/components.js"></script>
+
+<div class="page-hero">
+  <div class="breadcrumb"><a href="../index.html">Home</a> <span>›</span> The plants</div>
+  <h1>Meet the plants</h1>
+  <p>Each species in the push-pull system plays a precise ecological role, selected through decades of research at ICIPE's Mbita campus on Lake Victoria.</p>
+</div>
+
+<section class="section">
+  <div class="section-header">
+    <div class="section-tag">The system</div>
+    <h2 class="section-title">Four plants. One powerful system.</h2>
+    <p class="section-desc">Push-pull is not a single crop solution — it is an ecological arrangement where each plant enhances the performance of the others.</p>
+  </div>
+
+  <!-- MAIZE -->
+  <div class="plant-full reveal">
+    <div class="plant-full-header">
+      <div class="plant-full-icon" style="background:var(--green-pale);">🌽</div>
+      <div>
+        <div class="plant-full-name">Maize</div>
+        <div class="plant-full-sci">Zea mays</div>
+        <div class="badge badge-green">Main crop</div>
+      </div>
+      <div style="font-size:40px;opacity:0.15;font-family:'Playfair Display',serif;font-weight:700;">01</div>
+    </div>
+    <div class="plant-full-body">
+      <div class="plant-full-desc">
+        <p>Maize is the primary food and income crop for hundreds of millions of smallholder farming households across sub-Saharan Africa. In the push-pull system, maize is the beneficiary — the entire ecological arrangement is designed to protect it from its two greatest biological threats: stem borers and striga weed.</p>
+        <br><p>Without intervention, a smallholder farmer in western Kenya typically harvests 2–4 bags of maize per acre per season. With push-pull, yields consistently range from 8–16 bags per acre — a transformation that often lifts families from subsistence farming to market selling.</p>
+      </div>
+      <div class="plant-full-facts">
+        <div class="fact-item"><div class="fact-icon">📍</div><div><div class="fact-label">Role</div><div class="fact-val">Protected main crop — all companion plants serve to defend maize</div></div></div>
+        <div class="fact-item"><div class="fact-icon">🌱</div><div><div class="fact-label">Planting density</div><div class="fact-val">75cm × 25cm spacing; 1 plant per hole, 2 rows per desmodium row</div></div></div>
+        <div class="fact-item"><div class="fact-icon">📈</div><div><div class="fact-label">Yield benefit</div><div class="fact-val">3–4× yield increase compared to maize monoculture</div></div></div>
+        <div class="fact-item"><div class="fact-icon">🗓️</div><div><div class="fact-label">Season length</div><div class="fact-val">90–120 days depending on variety</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DESMODIUM -->
+  <div class="plant-full reveal">
+    <div class="plant-full-header">
+      <div class="plant-full-icon" style="background:var(--blue-light);">🌱</div>
+      <div>
+        <div class="plant-full-name">Desmodium</div>
+        <div class="plant-full-sci">Desmodium uncinatum / D. intortum</div>
+        <div class="badge badge-blue">Push — repels pests</div>
+      </div>
+      <div style="font-size:40px;opacity:0.15;font-family:'Playfair Display',serif;font-weight:700;">02</div>
+    </div>
+    <div class="plant-full-body">
+      <div class="plant-full-desc">
+        <p>Desmodium is the cornerstone of the push-pull system. This leguminous ground cover, planted between every maize row, works on two levels simultaneously: above ground, it releases volatile semiochemicals that actively deter stem borer moths from laying eggs on the maize. Below ground, its roots secrete allelopathic compounds that prevent striga seeds from germinating.</p>
+        <br><p>As a nitrogen-fixing legume, desmodium also continuously enriches soil fertility — reducing or eliminating the need for synthetic fertilisers. After harvest, it can be cut as high-quality livestock fodder, adding a second income stream for the farmer.</p>
+      </div>
+      <div class="plant-full-facts">
+        <div class="fact-item"><div class="fact-icon">💨</div><div><div class="fact-label">Push mechanism</div><div class="fact-val">Releases isobutyric acid, cis-ocimene & nonanal to repel moths</div></div></div>
+        <div class="fact-item"><div class="fact-icon">🌿</div><div><div class="fact-label">Striga suppression</div><div class="fact-val">Root allelopathy reduces striga emergence by up to 80%</div></div></div>
+        <div class="fact-item"><div class="fact-icon">♻️</div><div><div class="fact-label">Soil benefit</div><div class="fact-val">Fixes 50–200 kg N/ha/year — reduces fertiliser need</div></div></div>
+        <div class="fact-item"><div class="fact-icon">🐄</div><div><div class="fact-label">Additional use</div><div class="fact-val">High-protein livestock fodder; increases milk yield in dairy cows</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAPIER GRASS -->
+  <div class="plant-full reveal">
+    <div class="plant-full-header">
+      <div class="plant-full-icon" style="background:var(--amber-light);">🌿</div>
+      <div>
+        <div class="plant-full-name">Napier grass</div>
+        <div class="plant-full-sci">Pennisetum purpureum</div>
+        <div class="badge badge-amber">Pull — traps pest larvae</div>
+      </div>
+      <div style="font-size:40px;opacity:0.15;font-family:'Playfair Display',serif;font-weight:700;">03</div>
+    </div>
+    <div class="plant-full-body">
+      <div class="plant-full-desc">
+        <p>Napier grass (elephant grass) is planted as a dense border around the push-pull field, typically 1–2 rows deep. It is highly attractive to stem borer moths — far more so than maize — so moths preferentially fly to the border and lay their eggs on Napier leaves and stems rather than on the maize.</p>
+        <br><p>The elegance of the trap: when Napier stems are cut or damaged, they exude a viscous, sticky sap. Larvae that hatch from eggs on Napier become entrapped in this gum and die. It functions as a genuine dead-end trap — attracting pests and eliminating them before they can cause any crop damage.</p>
+      </div>
+      <div class="plant-full-facts">
+        <div class="fact-item"><div class="fact-icon">🪤</div><div><div class="fact-label">Pull mechanism</div><div class="fact-val">Emits volatiles more attractive to moths than maize</div></div></div>
+        <div class="fact-item"><div class="fact-icon">☠️</div><div><div class="fact-label">Trap mechanism</div><div class="fact-val">Sticky stem gum traps and kills newly-hatched larvae</div></div></div>
+        <div class="fact-item"><div class="fact-icon">📏</div><div><div class="fact-label">Planting</div><div class="fact-val">1–2 border rows from stem cuttings; 50cm spacing</div></div></div>
+        <div class="fact-item"><div class="fact-icon">🐄</div><div><div class="fact-label">Additional use</div><div class="fact-val">Cut for livestock fodder every 6–8 weeks; regrows rapidly</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BRACHIARIA -->
+  <div class="plant-full reveal">
+    <div class="plant-full-header">
+      <div class="plant-full-icon" style="background:#f0e8fa;">🌾</div>
+      <div>
+        <div class="plant-full-name">Brachiaria grass</div>
+        <div class="plant-full-sci">Brachiaria cv. Mulato II</div>
+        <div class="badge badge-purple">3rd-generation climate variant</div>
+      </div>
+      <div style="font-size:40px;opacity:0.15;font-family:'Playfair Display',serif;font-weight:700;">04</div>
+    </div>
+    <div class="plant-full-body">
+      <div class="plant-full-desc">
+        <p>Brachiaria is the pull crop in third-generation, climate-smart push-pull. Developed specifically to extend the technology to drier, highland regions where Napier grass struggles under water stress and temperature extremes, Brachiaria performs excellently under variable rainfall — making it the ideal choice for Ethiopia, highland Kenya, and Rwanda.</p>
+        <br><p>Beyond its trap-crop function, Brachiaria is highly palatable to livestock, produces abundant biomass for fodder and soil mulch, and has deep roots that sequester carbon and improve water infiltration — a critical attribute in the context of climate change.</p>
+      </div>
+      <div class="plant-full-facts">
+        <div class="fact-item"><div class="fact-icon">🌡️</div><div><div class="fact-label">Climate advantage</div><div class="fact-val">Drought-tolerant; thrives in 600–1800mm annual rainfall zones</div></div></div>
+        <div class="fact-item"><div class="fact-icon">⛰️</div><div><div class="fact-label">Altitude range</div><div class="fact-val">Up to 2,000m a.s.l. — extends reach to Ethiopian highlands</div></div></div>
+        <div class="fact-item"><div class="fact-icon">🌱</div><div><div class="fact-label">Soil benefit</div><div class="fact-val">Deep roots improve soil structure, water holding, and carbon</div></div></div>
+        <div class="fact-item"><div class="fact-icon">📅</div><div><div class="fact-label">Introduced</div><div class="fact-val">3rd generation push-pull system, from 2017 onwards</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div style="text-align:center;padding:0 80px 80px;">
+  <button class="btn btn-primary" onclick="location.href='impact-map.html'" style="margin-right:12px;">See adoption map →</button>
+  <button class="btn btn-outline" onclick="location.href='guide.html'">Download planting guide</button>
+</div>
+
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

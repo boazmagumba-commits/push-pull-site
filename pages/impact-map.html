@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Impact Map — ICIPE Push-Pull Platform</title>
+<meta name="author" content="Boaz Magumba">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/main.css">
+<style>
+  .map-layout { display:grid; grid-template-columns:1.4fr 0.6fr; gap:32px; align-items:start; }
+  #africa-svg { width:100%; cursor:pointer; display:block; }
+  .country-path { fill:var(--green-pale); stroke:#fff; stroke-width:1.2; transition:fill 0.2s; cursor:pointer; }
+  .country-path.active { fill:var(--green-mid); }
+  .map-panel { background:var(--green-deep); border-radius:var(--radius-md); padding:24px; color:#fff; position:sticky; top:90px; }
+  .map-country-name { font-family:'Playfair Display',serif; font-size:22px; color:#fff; margin-bottom:14px; }
+  .map-tip-stat { display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid rgba(255,255,255,0.1); font-size:13px; color:rgba(255,255,255,0.7); }
+  .map-tip-stat:last-child { border-bottom:none; }
+  .map-tip-val { color:var(--green-light); font-weight:500; }
+  .map-hint { font-size:13px; color:rgba(255,255,255,0.5); line-height:1.65; }
+  .stats-row { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:40px; }
+  .stat-box { background:#fff; border:1px solid var(--border); border-radius:var(--radius-md); padding:20px; text-align:center; }
+  .stat-num { font-family:'Playfair Display',serif; font-size:32px; font-weight:700; color:var(--green-mid); }
+  .stat-label { font-size:12px; color:var(--text-mid); margin-top:4px; line-height:1.4; }
+  .bar-wrap { margin-top:8px; background:var(--green-pale); border-radius:4px; height:5px; }
+  .bar-fill  { height:5px; border-radius:4px; background:var(--green-mid); }
+  @media(max-width:900px){ .map-layout { grid-template-columns:1fr; } .stats-row { grid-template-columns:repeat(2,1fr); } .map-panel { position:static; } }
+</style>
+</head>
+<body>
+<script src="../assets/js/components.js"></script>
+
+<div class="page-hero">
+  <div class="breadcrumb"><a href="../index.html">Home</a> <span>›</span> Impact map</div>
+  <h1>Where push-pull is growing</h1>
+  <p>Click any highlighted country to explore push-pull adoption data, farmer numbers, yield improvements, and key ICIPE research sites.</p>
+</div>
+
+<section class="section">
+  <div class="map-layout">
+    <div>
+      <svg id="africa-svg" viewBox="0 0 500 600" xmlns="http://www.w3.org/2000/svg">
+        <!-- Continent background -->
+        <path d="M160,30 L200,22 L240,18 L280,20 L320,28 L350,40 L370,60 L380,85 L385,110 L382,135 L378,155 L390,175 L400,200 L405,225 L410,255 L408,280 L412,305 L415,330 L410,355 L400,378 L385,400 L368,420 L348,438 L325,455 L305,470 L285,482 L265,490 L248,495 L232,492 L218,485 L205,475 L192,462 L178,448 L162,432 L148,415 L135,395 L122,372 L112,348 L105,322 L100,295 L98,268 L100,242 L105,216 L112,192 L118,168 L120,145 L116,122 L112,100 L114,78 L122,58 L138,42 Z" fill="#e8f5dc" stroke="#c5ddb0" stroke-width="1.5"/>
+        <!-- KENYA -->
+        <path id="map-kenya" class="country-path active" d="M295,290 L318,278 L338,282 L352,296 L358,315 L355,335 L342,352 L325,360 L308,355 L294,340 L288,320 L292,304 Z" onclick="selectCountry('Kenya','map-kenya')" onmouseover="hoverMap('map-kenya')" onmouseout="unhoverMap('map-kenya')"/>
+        <text x="323" y="322" font-size="10" fill="#0f2d0a" text-anchor="middle" pointer-events="none" font-family="DM Sans,sans-serif" font-weight="500">Kenya</text>
+        <!-- UGANDA -->
+        <path id="map-uganda" class="country-path active" d="M268,268 L290,262 L302,272 L298,292 L282,300 L265,295 L258,280 Z" onclick="selectCountry('Uganda','map-uganda')" onmouseover="hoverMap('map-uganda')" onmouseout="unhoverMap('map-uganda')"/>
+        <text x="280" y="284" font-size="9" fill="#0f2d0a" text-anchor="middle" pointer-events="none" font-family="DM Sans,sans-serif" font-weight="500">Uganda</text>
+        <!-- TANZANIA -->
+        <path id="map-tanzania" class="country-path active" d="M272,355 L298,348 L320,358 L338,375 L342,398 L335,420 L318,435 L298,440 L278,432 L262,415 L255,392 L258,370 Z" onclick="selectCountry('Tanzania','map-tanzania')" onmouseover="hoverMap('map-tanzania')" onmouseout="unhoverMap('map-tanzania')"/>
+        <text x="298" y="396" font-size="10" fill="#0f2d0a" text-anchor="middle" pointer-events="none" font-family="DM Sans,sans-serif" font-weight="500">Tanzania</text>
+        <!-- ETHIOPIA -->
+        <path id="map-ethiopia" class="country-path active" d="M295,195 L325,185 L355,190 L375,205 L378,225 L365,240 L345,248 L322,245 L302,235 L290,218 Z" onclick="selectCountry('Ethiopia','map-ethiopia')" onmouseover="hoverMap('map-ethiopia')" onmouseout="unhoverMap('map-ethiopia')"/>
+        <text x="334" y="218" font-size="10" fill="#0f2d0a" text-anchor="middle" pointer-events="none" font-family="DM Sans,sans-serif" font-weight="500">Ethiopia</text>
+        <!-- RWANDA -->
+        <path id="map-rwanda" class="country-path active" d="M252,308 L268,305 L272,316 L262,322 L250,318 Z" onclick="selectCountry('Rwanda','map-rwanda')" onmouseover="hoverMap('map-rwanda')" onmouseout="unhoverMap('map-rwanda')"/>
+        <text x="261" y="316" font-size="7" fill="#0f2d0a" text-anchor="middle" pointer-events="none" font-family="DM Sans,sans-serif" font-weight="500">RW</text>
+        <!-- DRC -->
+        <path id="map-drc" class="country-path active" d="M188,275 L220,265 L245,270 L258,285 L255,315 L248,335 L232,348 L210,350 L190,340 L175,320 L172,298 Z" onclick="selectCountry('DRC','map-drc')" onmouseover="hoverMap('map-drc')" onmouseout="unhoverMap('map-drc')"/>
+        <text x="215" y="308" font-size="9" fill="#0f2d0a" text-anchor="middle" pointer-events="none" font-family="DM Sans,sans-serif" font-weight="500">DRC</text>
+        <!-- Background countries -->
+        <path d="M175,195 L205,188 L230,192 L248,205 L250,225 L238,240 L218,245 L198,238 L182,222 L178,205 Z" fill="#f2faea" stroke="#c5ddb0" stroke-width="0.8"/>
+        <text x="214" y="218" font-size="9" fill="#6a8060" text-anchor="middle" font-family="DM Sans,sans-serif">Sudan</text>
+        <path d="M310,248 L330,245 L345,255 L342,272 L328,278 L312,272 L305,260 Z" fill="#f2faea" stroke="#c5ddb0" stroke-width="0.8"/>
+        <text x="325" y="263" font-size="8" fill="#6a8060" text-anchor="middle" font-family="DM Sans,sans-serif">Somalia</text>
+        <!-- Mbita Point -->
+        <circle cx="282" cy="315" r="5" fill="#e8830a" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="282" cy="315" r="11" fill="none" stroke="#e8830a" stroke-width="1" opacity="0.45"/>
+        <text x="297" y="311" font-size="9" fill="#e8830a" font-family="DM Sans,sans-serif" font-weight="500">Mbita Point</text>
+        <!-- Lake Victoria -->
+        <ellipse cx="285" cy="326" rx="18" ry="13" fill="#deeafa" stroke="#3a6fbf" stroke-width="0.8" opacity="0.75"/>
+        <text x="285" y="329" font-size="7" fill="#3a6fbf" text-anchor="middle" font-family="DM Sans,sans-serif">L. Victoria</text>
+        <!-- Legend -->
+        <rect x="120" y="480" width="12" height="12" rx="2" fill="#2d7d1a"/>
+        <text x="138" y="491" font-size="10" fill="#3a5030" font-family="DM Sans,sans-serif">Active push-pull countries</text>
+        <rect x="120" y="498" width="12" height="12" rx="2" fill="#e8f5dc" stroke="#c5ddb0" stroke-width="0.8"/>
+        <text x="138" y="509" font-size="10" fill="#3a5030" font-family="DM Sans,sans-serif">Other countries</text>
+        <circle cx="126" cy="524" r="5" fill="#e8830a"/>
+        <text x="138" y="528" font-size="10" fill="#3a5030" font-family="DM Sans,sans-serif">ICIPE research site</text>
+      </svg>
+    </div>
+
+    <div class="map-panel">
+      <div class="map-country-name" id="mapCountry">🌍 Click a country</div>
+      <div id="mapStats"><p class="map-hint">Select Kenya, Uganda, Tanzania, Ethiopia, Rwanda, or DRC to view detailed push-pull adoption data for that country.</p></div>
+    </div>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-box reveal">
+      <div class="stat-num">100K+</div>
+      <div class="stat-label">Farming households reached across East Africa</div>
+      <div class="bar-wrap"><div class="bar-fill" style="width:100%;"></div></div>
+    </div>
+    <div class="stat-box reveal">
+      <div class="stat-num">3.5×</div>
+      <div class="stat-label">Average maize yield increase for adopting farmers</div>
+      <div class="bar-wrap"><div class="bar-fill" style="width:70%;"></div></div>
+    </div>
+    <div class="stat-box reveal">
+      <div class="stat-num">80%</div>
+      <div class="stat-label">Reduction in striga infestation after 2 seasons</div>
+      <div class="bar-wrap"><div class="bar-fill" style="width:80%;"></div></div>
+    </div>
+    <div class="stat-box reveal">
+      <div class="stat-num">$250</div>
+      <div class="stat-label">Average extra annual income per farming household</div>
+      <div class="bar-wrap"><div class="bar-fill" style="width:50%;"></div></div>
+    </div>
+  </div>
+</section>
+
+<script src="../assets/js/main.js"></script>
+<script>
+function selectCountry(name, id) {
+  document.querySelectorAll('.country-path.active').forEach(el => el.style.fill = '');
+  const el = document.getElementById(id);
+  if (el) el.style.fill = '#4aad26';
+  showMapTip(name);
+}
+</script>
+</body>
+</html>

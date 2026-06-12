@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ICIPE Push-Pull Platform — Transforming African Smallholder Farming</title>
+<meta name="description" content="Push-pull technology by ICIPE — a natural, chemical-free method that doubles maize yields for smallholder farmers across East Africa by controlling stem borers and striga weed.">
+<meta name="author" content="Boaz Magumba">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/main.css">
+<style>
+  /* ── HOME-SPECIFIC ── */
+  .hero { min-height: 92vh; display: grid; grid-template-columns: 1.1fr 0.9fr; border-bottom: 1px solid var(--border); }
+  .hero-left { padding: 80px 56px 80px 80px; display: flex; flex-direction: column; justify-content: center; position: relative; }
+  .hero-left::after { content:''; position:absolute; top:0; right:0; width:1px; height:100%; background:var(--border); }
+  .hero-right { background: var(--green-ghost); padding: 48px 40px; display: flex; flex-direction: column; justify-content: center; overflow-y: auto; }
+  .hero-eyebrow { display:inline-flex; align-items:center; gap:8px; font-size:11px; font-weight:500; color:var(--green-mid); text-transform:uppercase; letter-spacing:1.5px; margin-bottom:22px; }
+  .hero-eyebrow::before { content:''; display:block; width:24px; height:2px; background:var(--green-mid); }
+  .hero-h1 { font-size: 52px; }
+  .hero-h1 em { font-style:italic; color:var(--green-mid); }
+  .hero-desc { font-size:16px; line-height:1.75; max-width:480px; margin-bottom:36px; }
+  .hero-actions { display:flex; gap:14px; margin-bottom:52px; flex-wrap:wrap; }
+  .hero-metrics { display:flex; gap:40px; flex-wrap:wrap; }
+  .hero-metric-num { font-family:'Playfair Display',serif; font-size:30px; font-weight:700; color:var(--green-mid); }
+  .hero-metric-label { font-size:12px; color:var(--text-light); margin-top:2px; }
+
+  /* field diagram */
+  .field-label { font-size:11px; text-transform:uppercase; letter-spacing:1.2px; color:var(--text-light); margin-bottom:14px; }
+  .field-diagram { background:#fff; border:1px solid var(--border); border-radius:12px; padding:18px; box-shadow:var(--shadow-sm); }
+  .strip-napier { background:var(--amber); color:#fff; display:flex; align-items:center; justify-content:center; gap:5px; border-radius:6px; padding:9px 12px; font-size:11px; font-weight:500; width:100%; }
+  .strip-maize  { background:var(--green-pale); color:var(--green-dark); border-radius:6px; padding:10px 6px; font-size:11px; font-weight:500; text-align:center; }
+  .strip-desmo  { background:var(--blue-light); color:var(--blue); border-radius:6px; padding:10px 6px; font-size:11px; font-weight:500; text-align:center; }
+  .field-grid   { display:grid; grid-template-columns:1fr 1fr 1fr; gap:5px; margin:5px 0; }
+  .field-arrows { display:flex; justify-content:space-between; margin-top:8px; }
+  .field-arrow  { font-size:10px; color:var(--text-light); }
+  .field-legend { display:flex; gap:14px; margin-top:12px; flex-wrap:wrap; }
+  .legend-item  { display:flex; align-items:center; gap:5px; font-size:11px; color:var(--text-mid); }
+  .legend-dot   { width:9px; height:9px; border-radius:50%; flex-shrink:0; }
+
+  /* simulator */
+  .simulator { background:#fff; border:1px solid var(--border); border-radius:12px; padding:22px; margin-top:18px; }
+  .sim-title  { font-size:14px; font-weight:500; color:var(--green-deep); margin-bottom:14px; }
+  .sim-row    { display:flex; align-items:center; gap:12px; margin-bottom:10px; }
+  .sim-label  { font-size:12px; color:var(--text-mid); width:120px; flex-shrink:0; }
+  .sim-slider { flex:1; accent-color:var(--green-mid); }
+  .sim-val    { font-size:12px; font-weight:500; color:var(--green-mid); width:60px; text-align:right; }
+  .sim-result { background:var(--green-ghost); border-radius:8px; padding:14px 16px; margin-top:12px; display:flex; justify-content:space-between; align-items:center; }
+  .sim-result-num { font-family:'Playfair Display',serif; font-size:26px; font-weight:700; color:var(--green-mid); }
+
+  /* steps */
+  .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+  .step  { background:#fff; border:1px solid var(--border); border-radius:var(--radius-md); padding:28px; }
+  .step-num   { font-family:'Playfair Display',serif; font-size:42px; font-weight:700; color:var(--green-pale); line-height:1; margin-bottom:12px; }
+  .step-icon  { width:38px; height:38px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:18px; margin-bottom:10px; }
+  .step-title { font-size:15px; font-weight:500; color:var(--green-deep); margin-bottom:8px; }
+  .step-desc  { font-size:13px; color:var(--text-mid); line-height:1.7; }
+  .step-tag   { display:inline-block; margin-top:10px; font-size:11px; font-weight:500; padding:3px 10px; border-radius:20px; }
+
+  /* stories */
+  .stories-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+  .story-card   { background:#fff; border:1px solid var(--border); border-radius:var(--radius-md); overflow:hidden; }
+  .story-thumb  { height:120px; display:flex; align-items:center; justify-content:center; font-size:38px; position:relative; }
+  .story-play   { position:absolute; bottom:10px; right:10px; width:28px; height:28px; border-radius:50%; background:rgba(255,255,255,0.9); display:flex; align-items:center; justify-content:center; font-size:11px; }
+  .story-body   { padding:16px; }
+  .story-name   { font-size:14px; font-weight:500; color:var(--green-deep); margin-bottom:2px; }
+  .story-loc    { font-size:11px; color:var(--text-light); margin-bottom:8px; }
+  .story-quote  { font-size:13px; color:var(--text-mid); line-height:1.6; font-style:italic; }
+  .story-yield  { margin-top:10px; font-size:12px; font-weight:500; color:var(--green-mid); padding:3px 10px; border-radius:20px; background:var(--green-pale); display:inline-block; }
+
+  /* cta strip */
+  .cta-strip { background:var(--green-deep); padding:64px 80px; display:flex; align-items:center; justify-content:space-between; gap:32px; flex-wrap:wrap; }
+  .cta-strip h2 { font-size:28px; color:#fff; }
+  .cta-strip p  { color:rgba(255,255,255,0.6); font-size:14px; margin-top:6px; }
+  .btn-cta-white { background:#fff; color:var(--green-deep); border:none; padding:13px 28px; border-radius:var(--radius-sm); font-size:14px; font-weight:500; cursor:pointer; font-family:'DM Sans',sans-serif; transition:all 0.2s; }
+  .btn-cta-white:hover { background:var(--green-light); }
+  @media(max-width:900px){
+    .hero { grid-template-columns:1fr; min-height:auto; }
+    .hero-left { padding:48px 24px; }
+    .hero-left::after { display:none; }
+    .hero-right { padding:32px 24px; }
+    .hero-h1 { font-size:36px; }
+    .steps { grid-template-columns:1fr; }
+    .stories-grid { grid-template-columns:1fr; }
+    .cta-strip { padding:40px 24px; flex-direction:column; align-items:flex-start; }
+  }
+</style>
+</head>
+<body>
+<script src="assets/js/components.js"></script>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow animate-fade-up animate-fade-up-1">ICIPE · Thomas Odhiambo Campus, Mbita</div>
+    <h1 class="hero-h1 animate-fade-up animate-fade-up-2">The natural method that<br><em>doubled Africa's</em><br>smallholder yields</h1>
+    <p class="hero-desc animate-fade-up animate-fade-up-3">Push-pull technology uses companion plants to repel stem borers and suppress striga weed — no chemicals, no cost, just ecology working smarter. Developed by ICIPE scientists, now transforming 100,000+ farms.</p>
+    <div class="hero-actions animate-fade-up animate-fade-up-4">
+      <button class="btn btn-primary" onclick="location.href='pages/how-it-works.html'">How it works →</button>
+      <button class="btn btn-outline" onclick="location.href='pages/farmer-stories.html'">Farmer stories</button>
+    </div>
+    <div class="hero-metrics animate-fade-up animate-fade-up-5">
+      <div><div class="hero-metric-num">3.5×</div><div class="hero-metric-label">Yield increase</div></div>
+      <div><div class="hero-metric-num">100K+</div><div class="hero-metric-label">Households</div></div>
+      <div><div class="hero-metric-num">80%</div><div class="hero-metric-label">Striga reduction</div></div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="field-label">How the field is planted</div>
+    <div class="field-diagram">
+      <div style="margin-bottom:5px;"><div class="strip-napier">🌿 Napier grass border — pull trap</div></div>
+      <div class="field-grid">
+        <div class="strip-maize">🌽 Maize</div><div class="strip-desmo">🌱 Desmodium</div><div class="strip-maize">🌽 Maize</div>
+        <div class="strip-desmo">🌱 Desmodium</div><div class="strip-maize">🌽 Maize</div><div class="strip-desmo">🌱 Desmodium</div>
+        <div class="strip-maize">🌽 Maize</div><div class="strip-desmo">🌱 Desmodium</div><div class="strip-maize">🌽 Maize</div>
+      </div>
+      <div style="margin-top:5px;"><div class="strip-napier">🌿 Napier grass border — pull trap</div></div>
+      <div class="field-arrows"><span class="field-arrow">← Push repels moths</span><span class="field-arrow">Pull traps larvae →</span></div>
+      <div class="field-legend">
+        <div class="legend-item"><div class="legend-dot" style="background:#3a8a2e;"></div>Maize</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#3a6fbf;"></div>Desmodium</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#e8830a;"></div>Napier</div>
+      </div>
+    </div>
+    <div class="simulator">
+      <div class="sim-title">🧮 Estimate your yield</div>
+      <div class="sim-row">
+        <div class="sim-label">Farm size (acres)</div>
+        <input class="sim-slider" type="range" min="0.5" max="5" step="0.5" value="1" id="farmSize" oninput="calcYield()">
+        <div class="sim-val" id="farmSizeVal">1 ac</div>
+      </div>
+      <div class="sim-row">
+        <div class="sim-label">Soil quality</div>
+        <input class="sim-slider" type="range" min="1" max="3" step="1" value="2" id="soilQ" oninput="calcYield()">
+        <div class="sim-val" id="soilQVal">Average</div>
+      </div>
+      <div class="sim-result">
+        <div>
+          <div style="font-size:12px;color:var(--text-mid);">Estimated push-pull yield</div>
+          <div class="sim-result-num" id="ppYield">12</div>
+          <div style="font-size:12px;color:var(--text-light);">bags per season</div>
+          <div style="font-size:11px;color:var(--text-light);margin-top:3px;" id="vsResult">vs ~4 bags without push-pull</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="font-size:26px;font-weight:700;color:var(--green-mid);" id="uplift">+8</div>
+          <div style="font-size:11px;color:var(--text-light);">extra bags</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS PREVIEW -->
+<section class="section" id="how">
+  <div class="section-header">
+    <div class="section-tag">The science</div>
+    <h2 class="section-title">How push-pull works</h2>
+    <p class="section-desc">A simple intercropping arrangement creates a powerful natural pest management system using plant chemistry and insect behaviour.</p>
+  </div>
+  <div class="steps">
+    <div class="step reveal">
+      <div class="step-num">01</div>
+      <div class="step-icon" style="background:var(--blue-light);">🌱</div>
+      <div class="step-title">Desmodium pushes pests away</div>
+      <div class="step-desc">Planted between maize rows, desmodium releases volatile chemicals that repel stem borer moths and suppress striga weed through root allelopathy.</div>
+      <div class="step-tag" style="background:var(--blue-light);color:var(--blue);">Push mechanism</div>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">02</div>
+      <div class="step-icon" style="background:var(--amber-light);">🌿</div>
+      <div class="step-title">Napier grass pulls pests in</div>
+      <div class="step-desc">Planted as a border crop, Napier grass attracts stem borer moths more than maize. Larvae cannot survive once hatched — a dead-end trap.</div>
+      <div class="step-tag" style="background:var(--amber-light);color:var(--amber);">Pull mechanism</div>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">03</div>
+      <div class="step-icon" style="background:var(--green-pale);">🌽</div>
+      <div class="step-title">Maize thrives naturally</div>
+      <div class="step-desc">With pests controlled and soil enriched by desmodium's nitrogen fixation, maize yields typically double or triple — with zero chemical cost.</div>
+      <div class="step-tag" style="background:var(--green-pale);color:var(--green-mid);">Yield outcome</div>
+    </div>
+  </div>
+  <div style="margin-top:32px;text-align:center;">
+    <button class="btn btn-outline" onclick="location.href='pages/how-it-works.html'">Full science explainer →</button>
+  </div>
+</section>
+
+<!-- FARMER STORIES PREVIEW -->
+<section class="section section-alt">
+  <div class="section-header">
+    <div class="section-tag">Voices from the field</div>
+    <h2 class="section-title">Farmers who transformed their farms</h2>
+    <p class="section-desc">Real stories from smallholder farmers across East Africa who adopted push-pull and changed their harvests.</p>
+  </div>
+  <div class="stories-grid">
+    <div class="story-card reveal">
+      <div class="story-thumb" style="background:linear-gradient(135deg,#d4edbc,#a3d977);">🧑‍🌾<div class="story-play">▶</div></div>
+      <div class="story-body">
+        <div class="story-name">Amos Otieno</div>
+        <div class="story-loc">📍 Siaya County, Kenya</div>
+        <div class="story-quote">"Before push-pull, striga destroyed half my field every season. Now my maize stands tall and I harvest enough to sell at market."</div>
+        <div class="story-yield">Yield: 3 bags → 11 bags</div>
+      </div>
+    </div>
+    <div class="story-card reveal">
+      <div class="story-thumb" style="background:linear-gradient(135deg,#fef0dc,#fac775);">👩‍🌾<div class="story-play">▶</div></div>
+      <div class="story-body">
+        <div class="story-name">Grace Awino</div>
+        <div class="story-loc">📍 Homa Bay, Kenya</div>
+        <div class="story-quote">"I learned push-pull from my neighbour. Now I teach it to other women in our farming group. It has changed everything for us."</div>
+        <div class="story-yield">Yield: 4 bags → 14 bags</div>
+      </div>
+    </div>
+    <div class="story-card reveal">
+      <div class="story-thumb" style="background:linear-gradient(135deg,#deeafa,#85b7eb);">🧑‍🌾<div class="story-play">▶</div></div>
+      <div class="story-body">
+        <div class="story-name">David Okello</div>
+        <div class="story-loc">📍 Tororo, Uganda</div>
+        <div class="story-quote">"The desmodium also feeds my cow. I get more milk now too. Push-pull improved my whole farming system, not just the maize."</div>
+        <div class="story-yield">Yield: 5 bags → 16 bags</div>
+      </div>
+    </div>
+  </div>
+  <div style="margin-top:32px;text-align:center;">
+    <button class="btn btn-primary" onclick="location.href='pages/farmer-stories.html'">All farmer stories →</button>
+  </div>
+</section>
+
+<!-- CTA STRIP -->
+<div class="cta-strip">
+  <div>
+    <h2>Ready to start push-pull on your farm?</h2>
+    <p>Download the free illustrated planting guide in English, Kiswahili, Dholuo, Luganda, or Amharic.</p>
+  </div>
+  <button class="btn-cta-white" onclick="location.href='pages/guide.html'">Get the free guide →</button>
+</div>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>

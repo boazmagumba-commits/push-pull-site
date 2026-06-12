@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How Push-Pull Works — ICIPE Push-Pull Platform</title>
+<meta name="description" content="The science behind push-pull technology: how desmodium, Napier grass, and maize work together to control stem borers and striga weed naturally.">
+<meta name="author" content="Boaz Magumba">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/main.css">
+<style>
+  .science-grid { display:grid; grid-template-columns:1fr 1fr; gap:32px; margin-bottom:48px; }
+  .science-card { background:#fff; border:1px solid var(--border); border-radius:var(--radius-md); padding:32px; }
+  .sci-num { font-family:'Playfair Display',serif; font-size:56px; font-weight:700; line-height:1; margin-bottom:16px; }
+  .sci-title { font-size:18px; font-weight:500; color:var(--green-deep); margin-bottom:10px; }
+  .sci-desc { font-size:14px; color:var(--text-mid); line-height:1.75; }
+  .timeline { position:relative; padding-left:32px; }
+  .timeline::before { content:''; position:absolute; left:8px; top:0; bottom:0; width:2px; background:var(--border); }
+  .timeline-item { position:relative; margin-bottom:36px; }
+  .timeline-dot { position:absolute; left:-28px; top:4px; width:14px; height:14px; border-radius:50%; border:2px solid #fff; flex-shrink:0; }
+  .timeline-month { font-size:11px; font-weight:500; color:var(--green-mid); text-transform:uppercase; letter-spacing:1px; margin-bottom:6px; }
+  .timeline-title { font-size:15px; font-weight:500; color:var(--green-deep); margin-bottom:6px; }
+  .timeline-desc { font-size:13px; color:var(--text-mid); line-height:1.7; }
+  .pest-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:20px; }
+  .pest-card { background:#fff; border:1px solid var(--border); border-radius:var(--radius-md); padding:24px; display:flex; gap:16px; }
+  .pest-icon { font-size:32px; flex-shrink:0; }
+  .pest-name { font-size:15px; font-weight:500; color:var(--green-deep); margin-bottom:4px; }
+  .pest-sci  { font-size:12px; font-style:italic; color:var(--text-light); margin-bottom:8px; }
+  .pest-desc { font-size:13px; color:var(--text-mid); line-height:1.7; }
+  .gen-cards { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+  .gen-card  { background:#fff; border:1px solid var(--border); border-radius:var(--radius-md); padding:24px; text-align:center; }
+  .gen-badge { font-size:11px; font-weight:500; padding:4px 12px; border-radius:20px; display:inline-block; margin-bottom:14px; }
+  .gen-title { font-size:16px; font-weight:500; color:var(--green-deep); margin-bottom:8px; }
+  .gen-desc  { font-size:13px; color:var(--text-mid); line-height:1.7; }
+  @media(max-width:900px){
+    .science-grid,.pest-grid,.gen-cards { grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+<script src="../assets/js/components.js"></script>
+
+<div class="page-hero">
+  <div class="breadcrumb"><a href="../index.html">Home</a> <span>›</span> How it works</div>
+  <h1>How push-pull works</h1>
+  <p>The ecology, chemistry, and agronomy behind the world's most successful natural pest management system for smallholder maize farmers.</p>
+</div>
+
+<!-- THE SCIENCE -->
+<section class="section">
+  <div class="section-header">
+    <div class="section-tag">Core mechanisms</div>
+    <h2 class="section-title">Push and pull — two forces working together</h2>
+    <p class="section-desc">The system exploits the chemical communication between plants and insects to simultaneously repel pests from the main crop and lure them into a trap.</p>
+  </div>
+  <div class="science-grid">
+    <div class="science-card reveal" style="border-top:4px solid var(--blue);">
+      <div class="sci-num" style="color:var(--blue-light);">Push</div>
+      <div class="sci-title">Desmodium repels stem borers</div>
+      <div class="sci-desc">Desmodium plants release a cocktail of volatile organic compounds — including isobutyric acid, cis-ocimene, and nonanal — that actively deter female stem borer moths (Chilo partellus and Busseola fusca) from landing on and laying eggs on adjacent maize plants.<br><br>
+      Simultaneously, desmodium roots secrete allelopathic compounds that inhibit germination of striga (Striga hermonthica and S. asiatica) seeds in the soil, dramatically reducing their emergence and parasitic load on maize roots.</div>
+      <div class="badge badge-blue" style="margin-top:16px;">Semiochemical repellence</div>
+    </div>
+    <div class="science-card reveal" style="border-top:4px solid var(--amber);">
+      <div class="sci-num" style="color:var(--amber-light);">Pull</div>
+      <div class="sci-title">Napier grass traps larvae</div>
+      <div class="sci-desc">Napier grass (and Brachiaria in 3rd generation) releases volatile compounds that are even more attractive to stem borer moths than maize. Moths preferentially oviposit (lay eggs) on Napier plants at the field border.<br><br>
+      However, when Napier stems are cut or otherwise exude sap, they produce a sticky, viscous gum. Larvae that hatch from eggs laid on Napier become trapped in this gum and die before they can develop or migrate to the maize crop — making Napier a genuine dead-end trap crop.</div>
+      <div class="badge badge-amber" style="margin-top:16px;">Dead-end trap crop</div>
+    </div>
+  </div>
+
+  <!-- THE PESTS -->
+  <div class="section-header" style="margin-top:16px;">
+    <div class="section-tag">The threats controlled</div>
+    <h2 class="section-title">Two pests, one solution</h2>
+    <p class="section-desc">Push-pull simultaneously tackles the two most destructive biological threats to smallholder maize in East Africa.</p>
+  </div>
+  <div class="pest-grid">
+    <div class="pest-card reveal">
+      <div class="pest-icon">🐛</div>
+      <div>
+        <div class="pest-name">Spotted stem borer</div>
+        <div class="pest-sci">Chilo partellus</div>
+        <div class="pest-desc">Larvae bore into maize stems, destroying vascular tissue and causing characteristic "dead hearts" and broken tassels. Can destroy up to 80% of a crop in severe infestations. Controlled via the push-pull volatile repellent mechanism.</div>
+      </div>
+    </div>
+    <div class="pest-card reveal">
+      <div class="pest-icon">🌾</div>
+      <div>
+        <div class="pest-name">Striga weed</div>
+        <div class="pest-sci">Striga hermonthica</div>
+        <div class="pest-desc">A parasitic weed that attaches to maize roots and siphons nutrients, causing severe stunting. Its seeds persist in soil for decades. Desmodium suppresses germination through allelopathic root exudates, reducing infestation by up to 80%.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLANTING CALENDAR -->
+<section class="section section-alt">
+  <div class="section-header">
+    <div class="section-tag">Step by step</div>
+    <h2 class="section-title">Seasonal planting calendar</h2>
+    <p class="section-desc">How a push-pull field is established and managed across a full growing season in East Africa.</p>
+  </div>
+  <div class="timeline">
+    <div class="timeline-item reveal">
+      <div class="timeline-dot" style="background:var(--green-mid);"></div>
+      <div class="timeline-month">Month 1 — Land preparation</div>
+      <div class="timeline-title">Clear and prepare the field</div>
+      <div class="timeline-desc">Remove weeds and previous crop debris. No chemical treatment needed. Mark out rows for maize intercropped with desmodium, and designate a 1–2 row border for Napier grass.</div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-dot" style="background:var(--blue);"></div>
+      <div class="timeline-month">Month 1 — Planting week 1</div>
+      <div class="timeline-title">Plant desmodium between maize rows</div>
+      <div class="timeline-desc">Sow desmodium seeds between every maize row. Alternating rows of maize and desmodium creates the "push" zone. Desmodium can also be established from cuttings for faster ground cover.</div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-dot" style="background:var(--amber);"></div>
+      <div class="timeline-month">Month 1 — Planting week 2</div>
+      <div class="timeline-title">Plant Napier grass border</div>
+      <div class="timeline-desc">Establish Napier grass (or Brachiaria) in 1–2 rows around the field perimeter. Use stem cuttings for rapid establishment. This forms the "pull" trap that intercepts moths before they reach the maize.</div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-dot" style="background:var(--green-mid);"></div>
+      <div class="timeline-month">Months 2–3 — Crop growth</div>
+      <div class="timeline-title">Weed and monitor</div>
+      <div class="timeline-desc">Desmodium outcompetes striga as it spreads. Monitor Napier borders for egg masses. The push-pull system's protective effect builds as plant canopy develops and volatile compounds accumulate.</div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-dot" style="background:var(--green-bright);"></div>
+      <div class="timeline-month">Month 4–5 — Harvest</div>
+      <div class="timeline-title">Harvest and rest</div>
+      <div class="timeline-desc">Harvest maize. Desmodium persists as a permanent cover crop and continues enriching soil nitrogen between seasons. Napier can be cut for livestock fodder — an additional income source. Replant maize into the established desmodium for the next season.</div>
+    </div>
+  </div>
+</section>
+
+<!-- GENERATIONS -->
+<section class="section">
+  <div class="section-header">
+    <div class="section-tag">Technology evolution</div>
+    <h2 class="section-title">Three generations of push-pull</h2>
+    <p class="section-desc">ICIPE scientists have continuously improved the technology to work in more diverse agroecological zones across Africa.</p>
+  </div>
+  <div class="gen-cards">
+    <div class="gen-card reveal">
+      <div class="gen-badge badge-green">1st Generation · 1990s</div>
+      <div style="font-size:32px;margin-bottom:12px;">🌱</div>
+      <div class="gen-title">Original push-pull</div>
+      <div class="gen-desc">Desmodium uncinatum + Napier grass. Designed for the humid Lake Victoria basin around Mbita Point. Proven highly effective in wetter lowland areas of Kenya, Uganda, and Tanzania.</div>
+    </div>
+    <div class="gen-card reveal">
+      <div class="gen-badge badge-blue">2nd Generation · 2000s</div>
+      <div style="font-size:32px;margin-bottom:12px;">🌿</div>
+      <div class="gen-title">Improved varieties</div>
+      <div class="gen-desc">Desmodium intortum variety added for different soil types. Refined planting densities and spacing. Expanded dissemination through farmer field schools and NGO partnerships to 6 countries.</div>
+    </div>
+    <div class="gen-card reveal">
+      <div class="gen-badge badge-amber">3rd Generation · 2017–present</div>
+      <div style="font-size:32px;margin-bottom:12px;">🌾</div>
+      <div class="gen-title">Climate-smart push-pull</div>
+      <div class="gen-desc">Brachiaria cv. Mulato II replaces Napier for drier, highland conditions. Works under water stress and rising temperatures. Extends push-pull to the Ethiopian highlands, dryland Kenya, and semi-arid regions.</div>
+    </div>
+  </div>
+</section>
+
+<div style="text-align:center;padding:0 80px 80px;">
+  <button class="btn btn-primary" onclick="location.href='../pages/plants.html'" style="margin-right:12px;">Meet the plants →</button>
+  <button class="btn btn-outline" onclick="location.href='../pages/guide.html'">Download planting guide</button>
+</div>
+
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

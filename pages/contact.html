@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — ICIPE Push-Pull Platform</title>
+<meta name="author" content="Boaz Magumba">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/main.css">
+<style>
+  .contact-layout { display:grid; grid-template-columns:1fr 1.2fr; gap:56px; align-items:start; }
+  .contact-item { display:flex; gap:14px; margin-bottom:26px; align-items:flex-start; }
+  .contact-icon { width:42px; height:42px; border-radius:var(--radius-sm); background:var(--green-pale); display:flex; align-items:center; justify-content:center; font-size:18px; flex-shrink:0; }
+  .contact-title { font-size:14px; font-weight:500; color:var(--green-deep); margin-bottom:3px; }
+  .contact-val   { font-size:13px; color:var(--text-mid); line-height:1.65; }
+  .contact-form-wrap { background:#fff; border:1px solid var(--border); border-radius:var(--radius-lg); padding:36px; box-shadow:var(--shadow-sm); }
+  .form-submit { width:100%; background:var(--green-mid); color:#fff; border:none; padding:13px; border-radius:var(--radius-sm); font-size:14px; font-weight:500; cursor:pointer; font-family:'DM Sans',sans-serif; transition:all 0.2s; }
+  .form-submit:hover { background:var(--green-dark); transform:translateY(-1px); }
+  .form-check { display:flex; align-items:flex-start; gap:10px; margin-bottom:18px; }
+  .form-check input { margin-top:3px; accent-color:var(--green-mid); flex-shrink:0; }
+  .form-check label { font-size:12px; color:var(--text-mid); line-height:1.55; }
+  .form-success { display:none; background:var(--green-pale); border:1px solid var(--border); border-radius:var(--radius-md); padding:28px; text-align:center; }
+  .form-success.show { display:block; }
+  .built-by-card { background:var(--green-ghost); border:1px solid var(--border); border-radius:var(--radius-md); padding:24px; margin-top:8px; }
+  .built-by-title { font-size:14px; font-weight:500; color:var(--green-deep); margin-bottom:8px; }
+  .built-by-desc  { font-size:13px; color:var(--text-mid); line-height:1.65; }
+  @media(max-width:900px){ .contact-layout { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<script src="../assets/js/components.js"></script>
+
+<div class="page-hero">
+  <div class="breadcrumb"><a href="../index.html">Home</a> <span>›</span> Contact</div>
+  <h1>Contact the team</h1>
+  <p>Reach ICIPE's push-pull team at Mbita for farming support, extension visits, research partnerships, media enquiries, or general questions.</p>
+</div>
+
+<section class="section">
+  <div class="contact-layout">
+    <div>
+      <div class="contact-item reveal">
+        <div class="contact-icon">📍</div>
+        <div>
+          <div class="contact-title">ICIPE Thomas Odhiambo Campus</div>
+          <div class="contact-val">P.O. Box 30772–00100<br>Mbita Point, Homa Bay County<br>On the shores of Lake Victoria, Kenya</div>
+        </div>
+      </div>
+      <div class="contact-item reveal">
+        <div class="contact-icon">📞</div>
+        <div>
+          <div class="contact-title">Phone</div>
+          <div class="contact-val">+254 (0)20 863 2000<br>Monday–Friday, 8:00am–5:00pm EAT</div>
+        </div>
+      </div>
+      <div class="contact-item reveal">
+        <div class="contact-icon">✉️</div>
+        <div>
+          <div class="contact-title">Email</div>
+          <div class="contact-val">pushpull@icipe.org<br>icipe@icipe.org (general enquiries)</div>
+        </div>
+      </div>
+      <div class="contact-item reveal">
+        <div class="contact-icon">🌐</div>
+        <div>
+          <div class="contact-title">ICIPE main website</div>
+          <div class="contact-val"><a href="https://www.icipe.org" target="_blank" style="color:var(--green-mid);">www.icipe.org</a><br>Push-pull research hub</div>
+        </div>
+      </div>
+
+      <div style="background:var(--green-ghost);border:1px solid var(--border);border-radius:var(--radius-md);padding:20px;margin-bottom:24px;" class="reveal">
+        <div style="font-size:13px;font-weight:500;color:var(--green-deep);margin-bottom:8px;">🚜 Need an extension officer?</div>
+        <div style="font-size:13px;color:var(--text-mid);line-height:1.65;">ICIPE has trained extension officers across Kenya, Uganda, Tanzania, and Ethiopia who can visit your farm for a hands-on push-pull demonstration and planting guidance. Select "Extension officer visit" in the enquiry form.</div>
+      </div>
+
+      <div class="built-by-card reveal">
+        <div class="built-by-title">🖥️ About this website</div>
+        <div class="built-by-desc">This platform was designed and built by <strong>Boaz Magumba</strong> as a dedicated digital resource for ICIPE's push-pull technology. The goal is to make world-class agronomic science accessible to smallholder farmers, researchers, donors, and policymakers across Africa and beyond.<br><br>For technical enquiries about the website, please use the contact form and select "Website / technical".</div>
+      </div>
+    </div>
+
+    <div class="contact-form-wrap reveal">
+      <div id="formArea">
+        <h3 style="font-size:20px;color:var(--green-deep);margin-bottom:20px;">Send a message</h3>
+        <div class="form-row">
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label">First name *</label>
+            <input class="form-input" type="text" id="fname" placeholder="e.g. Grace">
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label">Last name</label>
+            <input class="form-input" type="text" id="lname" placeholder="e.g. Awino">
+          </div>
+        </div>
+        <div class="form-group" style="margin-top:16px;">
+          <label class="form-label">Email address *</label>
+          <input class="form-input" type="email" id="femail" placeholder="you@example.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Country *</label>
+          <select class="form-select" id="fcountry">
+            <option value="">Select your country</option>
+            <option>Kenya</option><option>Uganda</option><option>Tanzania</option>
+            <option>Ethiopia</option><option>Rwanda</option><option>DRC</option><option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Enquiry type *</label>
+          <select class="form-select" id="fenquiry">
+            <option value="">Select enquiry type</option>
+            <option>I want to start push-pull on my farm</option>
+            <option>Extension officer visit request</option>
+            <option>Research partnership</option>
+            <option>Media or press enquiry</option>
+            <option>Donor or funding enquiry</option>
+            <option>Website / technical</option>
+            <option>General question</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Your message *</label>
+          <textarea class="form-textarea" id="fmessage" placeholder="Tell us about your farm, your question, or how we can help…"></textarea>
+        </div>
+        <div class="form-check">
+          <input type="checkbox" id="fcheck">
+          <label for="fcheck">I agree to be contacted by ICIPE's push-pull team and understand my data will be handled according to ICIPE's privacy policy.</label>
+        </div>
+        <button class="form-submit" onclick="submitForm()">Send message →</button>
+      </div>
+
+      <div class="form-success" id="formSuccess">
+        <div style="font-size:44px;margin-bottom:12px;">✅</div>
+        <div style="font-size:17px;font-weight:500;color:var(--green-deep);margin-bottom:8px;">Message sent!</div>
+        <div style="font-size:13px;color:var(--text-mid);line-height:1.65;">Thank you for reaching out. The ICIPE push-pull team at Mbita will be in touch within 2 working days.</div>
+        <button onclick="resetForm()" style="margin-top:18px;background:var(--green-mid);color:#fff;border:none;padding:10px 22px;border-radius:var(--radius-sm);font-size:13px;cursor:pointer;font-family:'DM Sans',sans-serif;">Send another message</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

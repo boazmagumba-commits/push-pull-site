@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Farm Guide — ICIPE Push-Pull Platform</title>
+<meta name="author" content="Boaz Magumba">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/main.css">
+<style>
+  .guide-layout { display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:start; }
+  .guide-card { background:var(--green-dark); border-radius:var(--radius-lg); padding:36px; color:#fff; position:relative; overflow:hidden; }
+  .guide-card::before { content:'📋'; position:absolute; top:-15px; right:-10px; font-size:110px; opacity:0.07; }
+  .guide-lang { display:flex; gap:8px; margin-bottom:20px; flex-wrap:wrap; }
+  .guide-lang-btn { font-size:12px; padding:5px 13px; border-radius:20px; border:1px solid rgba(255,255,255,0.3); background:transparent; color:#fff; cursor:pointer; font-family:'DM Sans',sans-serif; transition:background 0.2s; }
+  .guide-lang-btn:hover,.guide-lang-btn.active { background:rgba(255,255,255,0.15); }
+  .guide-title { font-family:'Playfair Display',serif; font-size:24px; color:#fff; margin-bottom:10px; }
+  .guide-desc  { font-size:13px; color:rgba(255,255,255,0.7); line-height:1.7; margin-bottom:24px; }
+  .guide-dl    { background:var(--green-bright); color:#fff; border:none; padding:13px 26px; border-radius:var(--radius-sm); font-size:13px; font-weight:500; cursor:pointer; font-family:'DM Sans',sans-serif; transition:all 0.2s; }
+  .guide-dl:hover { background:var(--green-light); color:var(--green-deep); }
+  .feat-list { display:flex; flex-direction:column; gap:18px; }
+  .feat-item { display:flex; gap:14px; }
+  .feat-icon { width:36px; height:36px; border-radius:var(--radius-sm); background:var(--green-pale); flex-shrink:0; display:flex; align-items:center; justify-content:center; font-size:16px; }
+  .feat-title { font-size:14px; font-weight:500; color:var(--green-deep); margin-bottom:3px; }
+  .feat-desc  { font-size:13px; color:var(--text-mid); line-height:1.6; }
+  .step-boxes { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:48px; }
+  .step-box { background:#fff; border:1px solid var(--border); border-radius:var(--radius-md); padding:20px; text-align:center; }
+  .step-box-num { font-family:'Playfair Display',serif; font-size:32px; font-weight:700; color:var(--green-pale); }
+  .step-box-title { font-size:13px; font-weight:500; color:var(--green-deep); margin:6px 0 4px; }
+  .step-box-desc { font-size:12px; color:var(--text-mid); line-height:1.6; }
+  @media(max-width:900px){ .guide-layout { grid-template-columns:1fr; } .step-boxes { grid-template-columns:repeat(2,1fr); } }
+</style>
+</head>
+<body>
+<script src="../assets/js/components.js"></script>
+
+<div class="page-hero">
+  <div class="breadcrumb"><a href="../index.html">Home</a> <span>›</span> Farm guide</div>
+  <h1>Download the planting guide</h1>
+  <p>A step-by-step illustrated guide for smallholder farmers — free, in multiple languages, designed for low-literacy communities.</p>
+</div>
+
+<section class="section">
+  <div class="guide-layout">
+    <div class="guide-card">
+      <div class="guide-lang">
+        <button class="guide-lang-btn active" onclick="setLang(this,'English')">English</button>
+        <button class="guide-lang-btn" onclick="setLang(this,'Kiswahili')">Kiswahili</button>
+        <button class="guide-lang-btn" onclick="setLang(this,'Dholuo')">Dholuo</button>
+        <button class="guide-lang-btn" onclick="setLang(this,'Luganda')">Luganda</button>
+        <button class="guide-lang-btn" onclick="setLang(this,'Amharic')">Amharic</button>
+      </div>
+      <div class="guide-title" id="guideTitle">Push-Pull Farmer's Guide</div>
+      <div class="guide-desc" id="guideDesc">A complete illustrated planting guide with step-by-step instructions for setting up, managing, and harvesting a push-pull field. 24 pages, full colour, print-ready.</div>
+      <button class="guide-dl" id="guideBtn" onclick="alert('In a live deployment, this would download the PDF guide.')">⬇ Download English guide (PDF)</button>
+      <div style="font-size:12px;color:rgba(255,255,255,0.4);margin-top:14px;">Free to download · No registration required · Print-friendly</div>
+    </div>
+
+    <div class="feat-list">
+      <div class="feat-item reveal">
+        <div class="feat-icon">📅</div>
+        <div><div class="feat-title">Seasonal planting calendar</div><div class="feat-desc">Month-by-month guide for when to plant, weed, and harvest, tailored to East African long and short rains.</div></div>
+      </div>
+      <div class="feat-item reveal">
+        <div class="feat-icon">🐛</div>
+        <div><div class="feat-title">Pest identification chart</div><div class="feat-desc">Visual guide to identifying stem borers, striga infestations, fall armyworm, and other common maize threats.</div></div>
+      </div>
+      <div class="feat-item reveal">
+        <div class="feat-icon">🌱</div>
+        <div><div class="feat-title">Seed sourcing directory</div><div class="feat-desc">Where to obtain certified desmodium seed, Napier cuttings, and Brachiaria seed in each country.</div></div>
+      </div>
+      <div class="feat-item reveal">
+        <div class="feat-icon">💰</div>
+        <div><div class="feat-title">Cost-benefit worksheet</div><div class="feat-desc">Simple table to estimate extra income push-pull can generate based on your farm size and current yield.</div></div>
+      </div>
+      <div class="feat-item reveal">
+        <div class="feat-icon">🌐</div>
+        <div><div class="feat-title">Extension officer contacts</div><div class="feat-desc">Directory of ICIPE-trained extension officers in Kenya, Uganda, Tanzania, and Ethiopia available for farm visits.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="step-boxes">
+    <div class="step-box reveal">
+      <div class="step-box-num">01</div>
+      <div class="step-box-title">Choose your language</div>
+      <div class="step-box-desc">Select from English, Kiswahili, Dholuo, Luganda, or Amharic above.</div>
+    </div>
+    <div class="step-box reveal">
+      <div class="step-box-num">02</div>
+      <div class="step-box-title">Download the PDF</div>
+      <div class="step-box-desc">Free, no registration needed. Print at home or at a local print shop.</div>
+    </div>
+    <div class="step-box reveal">
+      <div class="step-box-num">03</div>
+      <div class="step-box-title">Follow the guide</div>
+      <div class="step-box-desc">Step-by-step from land prep through to harvest. Works for any farm size.</div>
+    </div>
+    <div class="step-box reveal">
+      <div class="step-box-num">04</div>
+      <div class="step-box-title">Get support</div>
+      <div class="step-box-desc">Contact us for an extension visit or join a local farmer training group.</div>
+    </div>
+  </div>
+</section>
+
+<script src="../assets/js/main.js"></script>
+</body>
+</html>
